@@ -41,7 +41,7 @@
 
 ```bash
 # 1. Showcase-Repository klonen
-git clone https://github.com/inetconnector/renderlabels-zpl-showcase.git
+git clone https://github.com/renderlabels/renderlabels-zpl-showcase.git
 cd renderlabels-zpl-showcase
 
 # 2. Offizielles Multi-Architektur-SDK von renderlabels.com laden
@@ -89,4 +89,4 @@ Siehe [docs/ARCHITECTURE.de.md](./docs/ARCHITECTURE.de.md) für Details.
 - **Showcase-Code in diesem Repo:** MIT-Lizenz ([LICENSE](./LICENSE))
 - **Kommerzielle SDK-Binärdateien & 14-Tage-Testkey:** https://renderlabels.com/pricing.html
 - **CycloneDX 1.6 SBOM:** https://renderlabels.com/sbom/zpl-sdk-2.0.0.cdx.json
-- **Umbrella Suite Hub (alle 12 SDKs):** https://github.com/inetconnector/renderlabels-suite-showcase
+- **Umbrella Suite Hub (alle 12 SDKs):** https://github.com/renderlabels/renderlabels-suite-showcase
