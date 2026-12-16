@@ -1,22 +1,18 @@
-#!/usr/bin/env python3
-"""RenderLabels ZPL 2.0 v2.0.0 — Zero-Dependency Python Quickstart (ctypes / Offline Sample)."""
-import ctypes
-import os
+"""ZPL-Render Quickstart — Real ZPL-II label build & PNG rendering."""
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from zpl_render import ZplLabelBuilder
 
-SAMPLE = Path(__file__).resolve().parents[2] / "samples" / "inputs" / "shipping_label_4x6.zpl"
-
-def main() -> None:
-    payload = SAMPLE.read_text(encoding="utf-8")
-    lib_path = os.environ.get("RENDERLABELS_SDK_LIB")
-    if lib_path and Path(lib_path).is_file():
-        lib = ctypes.CDLL(lib_path)
-        print(f"Loaded native SDK library: {lib_path} ({lib})")
-    else:
-        print("RenderLabels ZPL 2.0 v2.0.0 Showcase Ready")
-        print(f"Sample fixture loaded: {SAMPLE.name} ({len(payload)} bytes)")
-        print("Download native SDK archive: https://renderlabels.com/zpl-sdk/RenderLabels-ZPL-SDK-2.0.0-multiarch.zip")
-        print("Or set RENDERLABELS_SDK_LIB=/path/to/ZPL-Render.dll|.so")
+def main():
+    lib_path = sys.argv[1] if len(sys.argv) > 1 else None
+    with ZplLabelBuilder(lib_path) as lbl:
+        lbl.add_text(40, 40, "RenderLabels Quickstart")
+        lbl.add_barcode128(40, 100, 80, "RL-2026-0001")
+        zpl = lbl.to_zpl()
+        png = lbl.render_png()
+        assert "^XA" in zpl and png.startswith(b"\x89PNG")
+        print(f"PASS zpl-render quickstart: zpl={len(zpl)}B, png={len(png)}B")
 
 if __name__ == "__main__":
     main()
